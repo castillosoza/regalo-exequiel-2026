@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Operación Navidad: Misión Exequiel</title>
+    <!-- Fuentes de Google para un estilo gamer navideño amigable -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Variables de color y estética navideña gamer */
+        :root {
+            --rojo-navidad: #d32f2f;
+            --verde-navidad: #1b5e20;
+            --dorado: #ffb300;
+            --fondo-oscuro: #0f2027;
+            --blanco: #ffffff;
+            --roblox-green: #00b06f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: var(--blanco);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Efecto de nieve cayendo de fondo */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            font-size: 1em;
+            font-family: Arial, sans-serif;
+            text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+            pointer-events: none;
+            animation-name: snowflakes-fall, snowflakes-shake;
+            animation-duration: 10s, 3s;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+            animation-play-state: running, running;
+        }
+
+        @keyframes snowflakes-fall {
+            0% { top: -10%; }
+            100% { top: 105%; }
+        }
+
+        @keyframes snowflakes-shake {
+            0% { transform: translateX(0px); }
+            50% { transform: translateX(60px); }
+            100% { transform: translateX(0px); }
+        }
+
+        /* Contenedor principal con efecto de vidrio esmerilado */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 92%;
+            max-width: 460px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            border-radius: 26px;
+            padding: 28px 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            text-align: center;
+            margin: 18px 0;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--rojo-navidad);
+            color: var(--blanco);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(211, 47, 47, 0.45);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .title {
+            font-size: 1.7rem;
+            color: var(--dorado);
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+        }
+
+        .subtitle {
+            font-size: 0.94rem;
+            color: #e0f2f1;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* Botones principales con efecto 3D */
+        .btn {
+            background: linear-gradient(45deg, var(--rojo-navidad), #ff5252);
+            color: white;
+            border: none;
+            padding: 15px 24px;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.12s, box-shadow 0.12s;
+            box-shadow: 0 6px 0 #8e0000;
+            width: 100%;
+            margin-top: 10px;
+            touch-action: manipulation;
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #8e0000;
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, #f57c00, var(--dorado));
+            color: #1a1a1a;
+            box-shadow: 0 6px 0 #b26a00;
+        }
+
+        .btn-gold:active {
+            box-shadow: 0 2px 0 #b26a00;
+        }
+
+        /* Opciones de preguntas */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.14);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            color: white;
+            padding: 14px 16px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            touch-action: manipulation;
+        }
+
+        .option-btn:hover, .option-btn:active {
+            background: rgba(255, 255, 255, 0.28);
+            border-color: var(--dorado);
+        }
+
+        .option-btn.correct {
+            background: var(--verde-navidad);
+            border-color: #66bb6a;
+        }
+
+        .option-btn.wrong {
+            background: #b71c1c;
+            border-color: #ef5350;
+            animation: shake-small 0.4s;
+        }
+
+        /* Manejo de pantallas */
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake-small {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* Barras de progreso */
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 10px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--dorado), #ffeb3b);
+            width: 0%;
+            transition: width 0.35s ease;
+        }
+
+        /* Animación de la juguera NAVI-MIX 3000 */
+        .blender-box {
+            position: relative;
+            margin: 22px auto;
+            width: 165px;
+            height: 205px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .blender-lid {
+            width: 94px;
+            height: 18px;
+            background: var(--rojo-navidad);
+            border-radius: 12px 12px 0 0;
+            border: 3px solid #fff;
+            z-index: 2;
+        }
+
+        .blender-jar {
+            width: 115px;
+            height: 125px;
+            background: rgba(200, 240, 255, 0.22);
+            border: 4px solid #fff;
+            border-top: none;
+            border-radius: 0 0 26px 26px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.25);
+        }
+
+        .blender-liquid {
+            width: 100%;
+            height: 15%;
+            background: linear-gradient(180deg, #ffca28, #d32f2f);
+            transition: height 0.25s ease;
+            position: relative;
+        }
+
+        .blender-base {
+            width: 132px;
+            height: 46px;
+            background: #263238;
+            border-radius: 12px;
+            border: 3px solid #cfd8dc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--dorado);
+            font-weight: bold;
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+        }
+
+        .blender-items {
+            position: absolute;
+            top: 20px;
+            font-size: 1.55rem;
+            animation: bounce 0.55s infinite alternate;
+            z-index: 2;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0) rotate(0deg); }
+            to { transform: translateY(28px) rotate(180deg); }
+        }
+
+        .blending {
+            animation: shake-hard 0.09s infinite;
+        }
+
+        @keyframes shake-hard {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            25% { transform: translate(-2px, -2px) rotate(-2deg); }
+            50% { transform: translate(-3px, 1px) rotate(2deg); }
+            75% { transform: translate(2px, -1px) rotate(-1deg); }
+            100% { transform: translate(1px, 2px) rotate(1deg); }
+        }
+
+        .error-alert {
+            background: rgba(211, 47, 47, 0.92);
+            border: 2px solid #ffeb3b;
+            padding: 14px;
+            border-radius: 14px;
+            margin: 15px 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.45;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        /* Tarjeta final del premio */
+        .prize-card {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            border: 3px solid var(--dorado);
+            border-radius: 20px;
+            padding: 22px 16px;
+            margin: 18px 0;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Tarjeta humilde para el falso final de 10 Robux */
+        .fake-prize-card {
+            background: rgba(96, 125, 139, 0.35);
+            border: 2px dashed #cfd8dc;
+            border-radius: 18px;
+            padding: 20px 16px;
+            margin: 16px 0;
+        }
+
+        .robux-amount {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.35rem;
+            color: var(--dorado);
+            text-shadow: 0 3px 0 #004d40;
+            margin: 8px 0;
+        }
+
+        /* Spinner dramático para la pantalla de suspenso */
+        .suspense-spinner {
+            width: 72px;
+            height: 72px;
+            border: 7px solid rgba(255, 255, 255, 0.15);
+            border-top: 7px solid var(--dorado);
+            border-right: 7px solid var(--rojo-navidad);
+            border-radius: 50%;
+            margin: 22px auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .feedback-msg {
+            min-height: 28px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ffeb3b;
+        }
+
+        /* Confeti final */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            z-index: 99;
+            pointer-events: none;
+            animation: confetti-fall 3.5s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(105vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor de copos de nieve generados por JS -->
+    <div id="snow-container"></div>
+
+    <div class="container">
+        <!-- PANTALLA DE INICIO -->
+        <div id="screen-start" class="screen active">
+            <div class="badge">🎄 Misión Confidencial Navidad 2026</div>
+            <h1 class="title">Operación Robux</h1>
+            <p class="subtitle">
+                ¡Alto ahí! Antes de saber si eres digno de tu regalo de Navidad este año, el sistema del Polo Norte necesita confirmar tu identidad y probar tu nivel de ki y conocimientos espaciales.
+            </p>
+            <div style="font-size: 4rem; margin: 16px 0;">🎁⚡🛰️</div>
+            <button class="btn btn-gold" onclick="startPart1()">¡Estoy listo, vamos!</button>
+        </div>
+
+        <!-- PARTE 1: IDENTIFICACIÓN CONFIDENCIAL -->
+        <div id="screen-part1" class="screen">
+            <div class="badge">🔒 Parte 1: Identificación</div>
+            <div class="progress-bar-container">
+                <div id="progress-p1" class="progress-bar"></div>
+            </div>
+            <h2 id="p1-question" class="title" style="font-size: 1.4rem;"></h2>
+            <p class="subtitle" style="margin-bottom: 10px; font-size: 0.85rem;">
+                Selecciona la respuesta correcta para desbloquear tu acceso.
+            </p>
+            <div id="p1-options" class="options-grid"></div>
+            <div id="p1-feedback" class="feedback-msg"></div>
+        </div>
+
+        <!-- PARTE 2: TRIVIA DRAGON BALL Z Y ASTRONOMÍA -->
+        <div id="screen-part2" class="screen">
+            <div class="badge">🐉 Parte 2: Trivia Saiyajin & Espacial</div>
+            <div class="progress-bar-container">
+                <div id="progress-p2" class="progress-bar"></div>
+            </div>
+            <h2 id="p2-question" class="title" style="font-size: 1.32rem;"></h2>
+            <div id="p2-options" class="options-grid"></div>
+            <div id="p2-feedback" class="feedback-msg"></div>
+        </div>
+
+        <!-- PARTE 3: LA JUGUERA DRAMÁTICA NAVI-MIX 3000 -->
+        <div id="screen-blender" class="screen">
+            <div class="badge">🌀 Parte 3: Procesando Destino</div>
+            <h2 id="blender-title" class="title" style="font-size: 1.4rem;">Cargando respuestas...</h2>
+            
+            <div id="blender-container" class="blender-box">
+                <div class="blender-lid"></div>
+                <div class="blender-jar">
+                    <div id="blender-items" class="blender-items">🐉⭐🪐🎄</div>
+                    <div id="blender-liquid" class="blender-liquid"></div>
+                </div>
+                <div class="blender-base">NAVI-MIX 3000</div>
+            </div>
+
+            <div id="blender-status" class="subtitle">
+                Metiendo todas tus respuestas a la juguera navideña para determinar si eres digno del premio...
+            </div>
+
+            <div id="blender-error" class="error-alert" style="display: none;">
+                ⚠️ ¡OH NO! ALGO PASA CON LA JUGUERA.<br>
+                Se atascó con tanto poder.<br>
+                <b>¡AYÚDANOS AGITANDO TU CELULAR!</b>
+            </div>
+
+            <div class="progress-bar-container" id="shake-progress-container" style="display: none;">
+                <div id="shake-progress" class="progress-bar" style="background: linear-gradient(90deg, #00e676, #ffeb3b);"></div>
+            </div>
+
+            <!-- Botón de permiso explícito para iOS -->
+            <button id="btn-permission" class="btn btn-gold" style="display: none;" onclick="requestMotionPermission()">
+                📱 Activar sensor y agitar
+            </button>
+
+            <!-- Botón táctil de respaldo para PC o navegadores sin sensor -->
+            <button id="btn-manual-shake" class="btn" style="display: none; margin-top: 10px;" onclick="manualShake()">
+                👆 ¡Toca rápido para agitar!
+            </button>
+        </div>
+
+        <!-- PARTE 4: FALSO FINAL DE 10 ROBUX -->
+        <div id="screen-fake-result" class="screen">
+            <div class="badge" style="background: #607d8b;">😬 Veredicto Preliminar</div>
+            <h1 class="title" style="color: #eceff1; font-size: 1.55rem;">¡Mmm... según la juguera, solo ganaste...</h1>
+
+            <div class="fake-prize-card">
+                <div style="font-size: 2.6rem; margin-bottom: 4px;">🪙😅</div>
+                <div class="robux-amount" style="color: #cfd8dc; text-shadow: none; font-size: 2.2rem;">10 ROBUX</div>
+                <div style="font-size: 0.9rem; color: #b0bec5;">(Bueno... algo es algo, ¿no? Alcanza pa' un sticker)</div>
+            </div>
+
+            <p class="subtitle" style="font-size: 0.92rem; margin-bottom: 14px;">
+                Acertaste <b id="fake-score" style="color: var(--dorado);"></b> de 5 en la trivia galáctica.
+            </p>
+
+            <button class="btn btn-gold" onclick="startFinalQuestion()">
+                ⚡ ¡ESPERA! Tienes una última oportunidad por 1 AÑO COMPLETO
+            </button>
+        </div>
+
+        <!-- PARTE 5: PREGUNTA FINAL DE TODO O NADA -->
+        <div id="screen-final-question" class="screen">
+            <div class="badge" style="background: #e65100;">🔥 Última Oportunidad: Todo o Nada</div>
+            <h2 class="title" style="font-size: 1.38rem;">¿De qué se componen principalmente las estrellas?</h2>
+            <p class="subtitle" style="margin-bottom: 10px; font-size: 0.88rem;">
+                Responde bien esta pregunta astronómica para cambiar los 10 Robux por <b>1 año completo</b>.
+            </p>
+            <div id="final-q-options" class="options-grid"></div>
+            <div id="final-q-feedback" class="feedback-msg"></div>
+        </div>
+
+        <!-- PARTE 6: SECUENCIA DE SUSPENSO -->
+        <div id="screen-suspense" class="screen">
+            <div class="badge" style="background: #4a148c;">⏳ Analizando Respuesta Final</div>
+            <div class="suspense-spinner"></div>
+            <h2 id="suspense-msg" class="title" style="font-size: 1.45rem; min-height: 60px;">Verificando...</h2>
+            <div class="progress-bar-container" style="margin-top: 12px;">
+                <div id="suspense-progress" class="progress-bar" style="background: linear-gradient(90deg, #ff5252, #ffb300, #00e676); transition: width 1.6s linear;"></div>
+            </div>
+            <p class="subtitle" style="font-size: 0.85rem; margin-top: 10px;">No cierres la pantalla...</p>
+        </div>
+
+        <!-- PARTE 7: GRAN FINAL (PREMIO REAL) -->
+        <div id="screen-result" class="screen">
+            <div class="badge" style="background: var(--roblox-green);">✅ ¡Veredicto Listo!</div>
+            <h1 class="title">¡FELICIDADES, EXEQUIEL!</h1>
+            <p class="subtitle">
+                Los físicos del Polo Norte y la juguera confirmaron que tu nivel de ki supera lo normal. ¡Eres 100% digno de tu premio!
+            </p>
+            
+            <div class="prize-card">
+                <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">Tu regalo de Navidad es:</div>
+                <div class="robux-amount">1.000 ROBUX</div>
+                <div style="font-size: 1.1rem; font-weight: 600;">¡TODOS LOS MESES POR 1 AÑO!</div>
+                <div style="font-size: 0.85rem; margin-top: 8px; opacity: 0.92;">(Igual que el año pasado, pero renovado 😎)</div>
+            </div>
+
+            <p class="subtitle" style="font-size: 0.92rem;">
+                Acertaste <b id="final-score" style="color: var(--dorado);"></b> de 5 en la trivia galáctica y superaste la pregunta final.<br>
+                ¡Feliz Navidad te desean mamá Karla, papá Cristian y Bruno! 🎄❤️
+            </p>
+            
+            <button class="btn" onclick="location.reload()">🔄 Volver a jugar</button>
+        </div>
+    </div>
+
+    <script>
+        /* --- GENERACIÓN DE NIEVE --- */
+        function createSnow() {
+            const container = document.getElementById('snow-container');
+            const flakes = ['❄', '❅', '❆', '•'];
+            for (let i = 0; i < 28; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerHTML = flakes[Math.floor(Math.random() * flakes.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.animationDuration = (Math.random() * 5 + 6) + 's, ' + (Math.random() * 3 + 2) + 's';
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                flake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                flake.style.opacity = Math.random() * 0.65 + 0.35;
+                container.appendChild(flake);
+            }
+        }
+        createSnow();
+
+        /* --- UTILIDADES --- */
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function shuffle(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        /* --- PARTE 1: IDENTIFICACIÓN CONFIDENCIAL --- */
+        const part1Data = [
+            {
+                q: "Pregunta 1: ¿Cuál es el nombre de tu madre?",
+                correct: "Karla",
+                options: ["Karla", "Camila", "Valentina", "Sofía", "Fernanda"]
+            },
+            {
+                q: "Pregunta 2: ¿Cuál es el nombre de tu hermano?",
+                correct: "Bruno",
+                options: ["Bruno", "Mateo", "Tomás", "Lucas", "Benjamín"]
+            },
+            {
+                q: "Pregunta 3: ¿Cuál es el nombre de tu papá?",
+                correct: "Cristian",
+                options: ["Cristian", "Sebastián", "Diego", "Matías", "Felipe"]
+            }
+        ];
+
+        let p1Index = 0;
+
+        function startPart1() {
+            p1Index = 0;
+            showScreen('screen-part1');
+            loadP1Question();
+        }
+
+        function loadP1Question() {
+            const current = part1Data[p1Index];
+            document.getElementById('p1-question').innerText = current.q;
+            document.getElementById('p1-feedback').innerText = "";
+            document.getElementById('progress-p1').style.width = ((p1Index / part1Data.length) * 100) + "%";
+
+            const optionsDiv = document.getElementById('p1-options');
+            optionsDiv.innerHTML = "";
+
+            // Opciones mezcladas aleatoriamente cada vez
+            shuffle(current.options).forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkP1(btn, opt, current.correct);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkP1(btn, selected, correct) {
+            if (selected === correct) {
+                btn.classList.add('correct');
+                document.getElementById('p1-feedback').innerText = "¡Correcto! Acceso concedido...";
+                document.querySelectorAll('#p1-options .option-btn').forEach(b => b.disabled = true);
+                setTimeout(() => {
+                    p1Index++;
+                    if (p1Index < part1Data.length) {
+                        loadP1Question();
+                    } else {
+                        startPart2();
+                    }
+                }, 700);
+            } else {
+                btn.classList.add('wrong');
+                document.getElementById('p1-feedback').innerText = "¡Oye! ¿Cómo te vas a equivocar en esa? Intenta de nuevo 😅";
+                setTimeout(() => btn.classList.remove('wrong'), 500);
+            }
+        }
+
+        /* --- PARTE 2: TRIVIA DRAGON BALL Z Y ASTRONOMÍA --- */
+        const part2Data = [
+            {
+                q: "🐉 ¿Cómo se llama el planeta de donde vienen Goku y Vegeta?",
+                correct: "Planeta Vegeta",
+                options: ["Planeta Vegeta", "Planeta Namek", "Planeta Tierra", "Planeta Marte"]
+            },
+            {
+                q: "🪐 ¿Qué planeta de nuestro sistema solar es famoso por sus grandes anillos?",
+                correct: "Saturno",
+                options: ["Saturno", "Marte", "Mercurio", "Venus"]
+            },
+            {
+                q: "🐉 ¿Cuántas Esferas del Dragón hay que juntar para invocar a Shenlong?",
+                correct: "7 esferas",
+                options: ["7 esferas", "5 esferas", "10 esferas", "3 esferas"]
+            },
+            {
+                q: "☀️ ¿Qué es el Sol?",
+                correct: "Una estrella",
+                options: ["Una estrella", "Un planeta gigante", "Un asteroide", "Una luna"]
+            },
+            {
+                q: "🐉 ¿De qué color se pone el pelo de Goku cuando se transforma en Super Saiyajin 1?",
+                correct: "Rubio / Dorado",
+                options: ["Rubio / Dorado", "Azul", "Rojo", "Blanco"]
+            }
+        ];
+
+        let p2Index = 0;
+        let p2Score = 0;
+
+        function startPart2() {
+            p2Index = 0;
+            p2Score = 0;
+            showScreen('screen-part2');
+            loadP2Question();
+        }
+
+        function loadP2Question() {
+            const current = part2Data[p2Index];
+            document.getElementById('p2-question').innerText = `(${p2Index + 1}/5) ${current.q}`;
+            document.getElementById('p2-feedback').innerText = "";
+            document.getElementById('progress-p2').style.width = ((p2Index / part2Data.length) * 100) + "%";
+
+            const optionsDiv = document.getElementById('p2-options');
+            optionsDiv.innerHTML = "";
+
+            shuffle(current.options).forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkP2(btn, opt, current.correct);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkP2(btn, selected, correct) {
+            // Bloquea temporalmente los botones mientras avanza
+            document.querySelectorAll('#p2-options .option-btn').forEach(b => b.disabled = true);
+
+            if (selected === correct) {
+                btn.classList.add('correct');
+                p2Score++;
+                document.getElementById('p2-feedback').innerText = "¡Buena! Respuesta guardada en la juguera ✅";
+            } else {
+                btn.classList.add('wrong');
+                document.getElementById('p2-feedback').innerText = `¡Casi! Era "${correct}". Igual se va a la juguera.`;
+            }
+
+            setTimeout(() => {
+                p2Index++;
+                if (p2Index < part2Data.length) {
+                    loadP2Question();
+                } else {
+                    startBlender();
+                }
+            }, 1100);
+        }
+
+        /* --- PARTE 3: LA JUGUERA DRAMÁTICA --- */
+        let shakeProgress = 0;
+        let isShakingActive = false;
+        let lastX = null, lastY = null, lastZ = null;
+        let lastTime = 0;
+
+        function startBlender() {
+            showScreen('screen-blender');
+            const blenderBox = document.getElementById('blender-container');
+            blenderBox.classList.add('blending');
+
+            // Luego de 2.5 segundos ocurre el "atasco dramático"
+            setTimeout(() => {
+                blenderBox.classList.remove('blending');
+                document.getElementById('blender-title').innerText = "¡PROBLEMA TÉCNICO!";
+                document.getElementById('blender-status').style.display = 'none';
+                document.getElementById('blender-error').style.display = 'block';
+                document.getElementById('shake-progress-container').style.display = 'block';
+                document.getElementById('btn-manual-shake').style.display = 'block';
+
+                // Soporte para permisos de sensor en iOS 13+
+                try {
+                    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+                        document.getElementById('btn-permission').style.display = 'block';
+                    } else {
+                        activateShakeListener();
+                    }
+                } catch (err) {
+                    console.warn("Sensor de movimiento no disponible:", err);
+                }
+                isShakingActive = true;
+            }, 2500);
+        }
+
+        function requestMotionPermission() {
+            try {
+                DeviceMotionEvent.requestPermission()
+                    .then(response => {
+                        if (response === 'granted') {
+                            document.getElementById('btn-permission').style.display = 'none';
+                            activateShakeListener();
+                        }
+                    })
+                    .catch(err => console.warn("Permiso denegado:", err));
+            } catch (err) {
+                console.warn("Error al pedir permiso:", err);
+            }
+        }
+
+        function activateShakeListener() {
+            window.addEventListener('devicemotion', handleMotion, true);
+        }
+
+        function handleMotion(event) {
+            if (!isShakingActive) return;
+            const current = event.accelerationIncludingGravity;
+            if (!current) return;
+
+            const currentTime = Date.now();
+            if ((currentTime - lastTime) > 100) {
+                const diffTime = currentTime - lastTime;
+                lastTime = currentTime;
+
+                if (lastX !== null) {
+                    const deltaX = Math.abs(current.x - lastX);
+                    const deltaY = Math.abs(current.y - lastY);
+                    const deltaZ = Math.abs(current.z - lastZ);
+                    const speed = (deltaX + deltaY + deltaZ) / diffTime * 10000;
+
+                    if (speed > 230) {
+                        addShakeProgress(12);
+                    }
+                }
+                lastX = current.x;
+                lastY = current.y;
+                lastZ = current.z;
+            }
+        }
+
+        function manualShake() {
+            if (!isShakingActive) return;
+            addShakeProgress(15);
+        }
+
+        function addShakeProgress(amount) {
+            shakeProgress = Math.min(100, shakeProgress + amount);
+            document.getElementById('shake-progress').style.width = shakeProgress + "%";
+            document.getElementById('blender-liquid').style.height = Math.max(15, shakeProgress) + "%";
+
+            const blenderBox = document.getElementById('blender-container');
+            blenderBox.classList.add('blending');
+            setTimeout(() => blenderBox.classList.remove('blending'), 200);
+
+            if (shakeProgress >= 100) {
+                isShakingActive = false;
+                window.removeEventListener('devicemotion', handleMotion, true);
+                document.getElementById('blender-title').innerText = "¡LISTO! CALCULANDO...";
+                document.getElementById('blender-error').style.display = 'none';
+                document.getElementById('btn-manual-shake').style.display = 'none';
+                document.getElementById('btn-permission').style.display = 'none';
+
+                setTimeout(() => {
+                    document.getElementById('fake-score').innerText = p2Score;
+                    showScreen('screen-fake-result');
+                }, 900);
+            }
+        }
+
+        /* --- PARTE 5: PREGUNTA FINAL DE TODO O NADA --- */
+        const finalQuestionData = {
+            correct: "Hidrógeno y Helio (gases)",
+            options: [
+                "Hidrógeno y Helio (gases)",
+                "Fuego y lava líquida",
+                "Rocas gigantes y metal",
+                "Hielo espacial y polvo"
+            ]
+        };
+
+        function startFinalQuestion() {
+            showScreen('screen-final-question');
+            document.getElementById('final-q-feedback').innerText = "";
+            const optionsDiv = document.getElementById('final-q-options');
+            optionsDiv.innerHTML = "";
+
+            shuffle(finalQuestionData.options).forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkFinalQuestion(btn, opt);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkFinalQuestion(btn, selected) {
+            if (selected === finalQuestionData.correct) {
+                btn.classList.add('correct');
+                document.querySelectorAll('#final-q-options .option-btn').forEach(b => b.disabled = true);
+                document.getElementById('final-q-feedback').innerText = "¡Respuesta enviada al Polo Norte!";
+                setTimeout(() => startSuspenseSequence(), 700);
+            } else {
+                btn.classList.add('wrong');
+                document.getElementById('final-q-feedback').innerText = "¡Uff, estuviste cerca! Pero el Polo Norte te da otra oportunidad para no arruinar la Navidad 😅";
+                setTimeout(() => btn.classList.remove('wrong'), 500);
+            }
+        }
+
+        /* --- PARTE 6: SECUENCIA DE SUSPENSO --- */
+        const suspenseSteps = [
+            { text: "Verificando...", duration: 2000, progress: 22 },
+            { text: "Uff, eso está difícil...", duration: 2500, progress: 48 },
+            { text: "Revisando con los físicos del Polo Norte...", duration: 2500, progress: 74 },
+            { text: "Calculando nivel de ki...", duration: 2000, progress: 92 },
+            { text: "¡RESULTADO FINAL LISTO!", duration: 1000, progress: 100 }
+        ];
+
+        function startSuspenseSequence() {
+            showScreen('screen-suspense');
+            const msgEl = document.getElementById('suspense-msg');
+            const barEl = document.getElementById('suspense-progress');
+            barEl.style.width = "0%";
+
+            let delay = 0;
+            suspenseSteps.forEach((step, idx) => {
+                setTimeout(() => {
+                    msgEl.innerText = step.text;
+                    barEl.style.width = step.progress + "%";
+
+                    // Al completar el último paso, pasamos al gran final con confeti
+                    if (idx === suspenseSteps.length - 1) {
+                        setTimeout(() => {
+                            document.getElementById('final-score').innerText = p2Score;
+                            showScreen('screen-result');
+                            launchConfetti();
+                        }, step.duration);
+                    }
+                }, delay);
+                delay += step.duration;
+            });
+        }
+
+        /* --- CONFETI FINAL --- */
+        function launchConfetti() {
+            const colors = ['#ffb300', '#d32f2f', '#00e676', '#ffffff', '#29b6f6'];
+            for (let i = 0; i < 45; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                conf.style.animationDelay = (Math.random() * 0.8) + 's';
+                conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 4500);
+            }
+        }
+    </script>
+</body>
+</html>
