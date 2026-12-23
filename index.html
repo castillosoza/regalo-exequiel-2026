@@ -412,7 +412,23 @@
                 ¡Alto ahí! Antes de saber si eres digno de tu regalo de Navidad este año, el sistema del Polo Norte necesita confirmar tu identidad y probar tu nivel de ki y conocimientos espaciales.
             </p>
             <div style="font-size: 4rem; margin: 16px 0;">🎁⚡🛰️</div>
-            <button class="btn btn-gold" onclick="startPart1()">¡Estoy listo, vamos!</button>
+            <button class="btn btn-gold" onclick="startConfirmSequence()">¡Estoy listo, vamos!</button>
+        </div>
+
+        <!-- NUEVA SECUENCIA DE CONFIRMACIÓN DRAMÁTICA (3 PASOS) -->
+        <div id="screen-confirm" class="screen">
+            <div class="badge" style="background: #f57c00;">⚠️ Advertencia Final</div>
+            <div class="progress-bar-container">
+                <div id="progress-confirm" class="progress-bar" style="background: linear-gradient(90deg, #ff9800, #d32f2f);"></div>
+            </div>
+            <div id="confirm-emoji" style="font-size: 3.5rem; margin: 10px 0;">🤨</div>
+            <h2 id="confirm-question" class="title" style="font-size: 1.45rem;">¿Estás seguro de aceptar el desafío?</h2>
+            <p id="confirm-sub" class="subtitle" style="font-size: 0.9rem; margin-bottom: 14px;">Paso 1 de 3 — Piénsalo bien...</p>
+            <div class="options-grid">
+                <button id="btn-confirm-yes" class="btn btn-gold" onclick="handleConfirmYes()">¡Sí, acepto!</button>
+                <button id="btn-confirm-no" class="btn" style="background: linear-gradient(45deg, #455a64, #607d8b); box-shadow: 0 6px 0 #263238;" onclick="handleConfirmNo()">No, mejor no</button>
+            </div>
+            <div id="confirm-feedback" class="feedback-msg"></div>
         </div>
 
         <!-- PARTE 1: IDENTIFICACIÓN CONFIDENCIAL -->
@@ -577,6 +593,72 @@
                 [copy[i], copy[j]] = [copy[j], copy[i]];
             }
             return copy;
+        }
+
+        /* --- SECUENCIA DE CONFIRMACIÓN DRAMÁTICA (3 PASOS) --- */
+        const confirmSteps = [
+            {
+                emoji: "🤨",
+                q: "¿Estás seguro de aceptar el desafío?",
+                sub: "Paso 1 de 3 — Piénsalo bien...",
+                yes: "¡Sí, acepto!",
+                no: "No, mejor no",
+                noMsg: "¡Uyy, qué miedo! Vuelve cuando tengas más valor 😅"
+            },
+            {
+                emoji: "😰",
+                q: "¿Pero 100% seguro?",
+                sub: "Paso 2 de 3 — Mira que la juguera no perdona...",
+                yes: "¡100% seguro!",
+                no: "Me arrepentí",
+                noMsg: "¡Jajaja te echaste para atrás! Respira hondo y vuelve al inicio 😅"
+            },
+            {
+                emoji: "🚨",
+                q: "Si presionas de nuevo 'Sí' no hay vuelta atrás, piénsalo...",
+                sub: "Paso 3 de 3 — Última oportunidad para huir.",
+                yes: "¡SÍ, DALE NO MÁS!",
+                no: "Tengo miedo",
+                noMsg: "¡Ohhh, se achunchó en el último segundo! Intenta cuando estés listo 😂"
+            }
+        ];
+
+        let confirmIndex = 0;
+
+        function startConfirmSequence() {
+            confirmIndex = 0;
+            showScreen('screen-confirm');
+            loadConfirmStep();
+        }
+
+        function loadConfirmStep() {
+            const step = confirmSteps[confirmIndex];
+            document.getElementById('confirm-emoji').innerText = step.emoji;
+            document.getElementById('confirm-question').innerText = step.q;
+            document.getElementById('confirm-sub').innerText = step.sub;
+            document.getElementById('btn-confirm-yes').innerText = step.yes;
+            document.getElementById('btn-confirm-no').innerText = step.no;
+            document.getElementById('confirm-feedback').innerText = "";
+            document.getElementById('progress-confirm').style.width = (((confirmIndex + 1) / confirmSteps.length) * 100) + "%";
+        }
+
+        function handleConfirmYes() {
+            confirmIndex++;
+            if (confirmIndex < confirmSteps.length) {
+                loadConfirmStep();
+            } else {
+                startPart1();
+            }
+        }
+
+        function handleConfirmNo() {
+            const step = confirmSteps[confirmIndex];
+            const fb = document.getElementById('confirm-feedback');
+            fb.innerText = step.noMsg;
+            // Pequeño regreso dramático al inicio tras mostrar la talla
+            setTimeout(() => {
+                showScreen('screen-start');
+            }, 1800);
         }
 
         /* --- PARTE 1: IDENTIFICACIÓN CONFIDENCIAL --- */
